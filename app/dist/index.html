@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-PT">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#292464">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Maré de Letras</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<body>
+<div class="sea"></div>
+<main>
+<header>
+<button class="round" id="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<button id="jump"><span id="level">Nível 1</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><div id="progress"></div></button>
+<button class="round" id="sound" aria-label="Som"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="on" d="M16 9q3 3 0 6M19 6q6 6 0 12"/><path id="off" d="m16 10 5 5m0-5-5 5"/></svg></button>
+</header>
+<section id="space"><div id="board"></div></section>
+<div id="feedback" aria-live="polite"><span id="word">A preparar…</span></div>
+<section id="play">
+<button id="shuffle" class="round" aria-label="Baralhar letras"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q2 0 4-3M14 9q2-3 4-3h3m-3-3 3 3-3 3"/></svg></button>
+<div id="wheel"><svg id="lines"><polyline/></svg><div id="letters"></div></div>
+<button id="hint" class="round" aria-label="Pista • revelar uma letra"><svg viewBox="0 0 36 32" stroke-width="1.3" stroke="#fff"><path fill="#40d5ff" d="M2 11 9 2h18l7 9-16 19Z"/><path fill="#278afb" d="m2 11 16 19 16-19Z"/><path fill="#88efff" d="M11 11 18 2l7 9-7 19Z"/><path d="M2 11h32M9 2l2 9m16-9-2 9"/></svg></button>
+</section>
+<div id="guide"></div>
+</main>
+<dialog id="panel">
+<button id="close" aria-label="Fechar">×</button>
+<h2>Maré de Letras</h2>
+<form><label for="number">Ir para o nível</label><div><input id="number" inputmode="numeric" pattern="[0-9]*" required maxlength="100"><button>Jogar</button></div></form>
+<p>Desliza pelas letras e levanta o dedo para formar uma palavra. Volta à letra anterior para desfazer.</p>
+<p>O diamante revela uma letra. As setas baralham as letras.</p>
+<div class="details"><strong id="version"></strong><div id="updates"></div><div id="storage"></div><div id="status">A preparar o modo offline…</div></div>
+<small>Português de Portugal · <a href="autores.txt">Dicionário</a> · <a href="GPL.txt">GPL 2</a></small>
+</dialog>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body></html>
