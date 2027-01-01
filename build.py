@@ -6,7 +6,7 @@ for line in open('pt_PT.dic'):
  if w in freq and re.fullmatch('[a-záàâãéêíóôõúç]{3,9}',w) and not re.search('CAT=(np|abrev)',line) and w not in "cu puta cona foda caralho foder merda porra pila cagar mijo cabrão cabra idiota buceta sexo pinto pau gozar rabo foda foder pênis pénis droga bosta".split():d.add(w)
 words=sorted(d)
 print(len(d))
-json.dump([w.upper() for w in words],open('app/dist/lexico.json','w'),ensure_ascii=False)
+json.dump([w.upper() for w in words],open('lexico.json','w'),ensure_ascii=False)
 from collections import defaultdict
 idx=defaultdict(list)
 for i,w in enumerate(words):idx[''.join(sorted(w))].append(i)
@@ -19,4 +19,4 @@ for n in range(4,10):
   if len(sub)>=2*n-5 and len(sub)>=4:groups[n].append([v[0]]+[i for i in sub if i!=v[0]])
  groups[n].sort(key=lambda row:freq[words[row[0]]])
  print(n,len(groups[n]),[words[row[0]] for row in groups[n][:10]])
-json.dump(groups,open('app/dist/grupos.json','w'),separators=(',',':'))
+json.dump(groups,open('grupos.json','w'),separators=(',',':'))

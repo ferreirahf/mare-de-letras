@@ -1,4 +1,4 @@
-const puzzle=require('./dist/engine'),words=require('./dist/lexico'),groups=require('./dist/grupos'),assert=require('node:assert')
+const puzzle=require('./engine'),words=require('./lexico'),groups=require('./grupos'),assert=require('node:assert')
 for(let i=1;i<=1000;i++){
 const p=puzzle(String(i),words,groups)
 if(i<=6||i%100===0)console.log(i,p.width,p.height,p.positions.map(x=>x.w))

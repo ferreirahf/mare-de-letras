@@ -7,7 +7,7 @@ const root={async getFileHandle(name){return {
  }}
 }}}
 const storage={getDirectory:async()=>root,persisted:async()=>false,persist:async()=>true}
-const src=name=>fs.readFileSync('dist/'+name+'.js','utf8')
+const src=name=>fs.readFileSync('./'+name+'.js','utf8')
 class Worker{
  constructor(){
   this.context=vm.createContext({navigator:{storage},postMessage:data=>this.onmessage({data}),TextEncoder})

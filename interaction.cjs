@@ -2,10 +2,10 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert')
 const saved=new Map(),events={},cache=new Map()
 const sw=vm.createContext({URL,Request:class {constructor(path){this.path=path}},
  self:{addEventListener:(k,fn)=>events[k]=fn,skipWaiting(){},clients:{claim(){}},registration:{scope:'https://test/'}},
- caches:{open:async()=>({addAll:async files=>files.map(r=>r.path).forEach(name=>cache.set(new URL(name,'https://test/').href,fs.readFileSync('dist/'+(name==='./'?'index.html':name)))),match:async r=>cache.get(r.url)}),keys:async()=>[]},
+ caches:{open:async()=>({addAll:async files=>files.map(r=>r.path).forEach(name=>cache.set(new URL(name,'https://test/').href,fs.readFileSync('./'+(name==='./'?'index.html':name)))),match:async r=>cache.get(r.url)}),keys:async()=>[]},
  fetch(){throw Error('offline')}
 })
-vm.runInContext(fs.readFileSync('dist/sw.js','utf8'),sw)
+vm.runInContext(fs.readFileSync('./sw.js','utf8'),sw)
 async function run(){
  for(const id of ['install','activate'])await new Promise(resolve=>events[id]({waitUntil:resolve}))
  for(const url of cache.keys())assert((await new Promise(resolve=>events.fetch({request:{url,method:'GET'},respondWith:resolve}))).length)
@@ -13,7 +13,7 @@ async function run(){
  function el(){return {style:{setProperty(){}},classList:{add(){},toggle(){}},replaceChildren(){},append(){},setAttribute(){},firstElementChild:{setAttribute(){}},clientWidth:250,clientHeight:300,setPointerCapture(){},getBoundingClientRect:()=>({left:0,top:0}),close(){},remove(){}}}
  const context=vm.createContext({document:{getElementById:id=>nodes[id]??=el(),createElement:el,querySelector:id=>nodes[id]??=el(),body:el()},localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},innerHeight:850,ResizeObserver:class{observe(){}},setTimeout,clearTimeout,fetch:async file=>({json:()=>JSON.parse(cache.get('https://test/'+file))})})
  const exec=s=>vm.runInContext(s,context)
- for(const name of ['engine','game'])exec(fs.readFileSync('dist/'+name+'.js','utf8'))
+ for(const name of ['engine','game'])exec(fs.readFileSync('./'+name+'.js','utf8'))
  await new Promise(resolve=>setImmediate(resolve))
  assert.equal(exec('level'),'1')
  nodes.hint.onclick();assert.equal(exec('opened.size'),1)
