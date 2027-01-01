@@ -1,6 +1,6 @@
 # Maré de Letras · Developer handover
 
-This is the v1.1.0 source from commit 35db1173947b2a7352647bf25a933938a67f9f64, with the former app/ and app/dist/ folders moved to the repository root. Start by running the existing tests. The owner wants to continue development in Claude. Preserve the existing European Portuguese experience, offline play and previously saved puzzles. No new feature or deployment is pending in this handover.
+This is the source of the game, currently v1.1.1. It started from the v1.1.0 snapshot of commit 35db1173947b2a7352647bf25a933938a67f9f64, with the former app/ and app/dist/ folders moved to the repository root. Start by running the existing tests. The owner wants to continue development in Claude. Preserve the existing European Portuguese experience, offline play and previously saved puzzles. No new feature or deployment is pending in this handover.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ Open http://127.0.0.1:8000/ on that computer. For an iPhone, serve the runtime f
 
 ## Source map
 
-Edit the game files at the repository root directly. They are the hand-written source and there is no build step. The deployable static site is index.html, sw.js, icon.svg and the files in the sw.js cache list. The remaining files (tests, build.py, dictionary inputs, artwork, .openai and documentation) are not needed at runtime.
+Edit the game files at the repository root directly. They are the hand-written source and there is no build step. The deployable static site is index.html, sw.js and the files in the sw.js cache list. The remaining files (tests, build.py, dictionary inputs, artwork, .openai and documentation) are not needed at runtime.
 
 - index.html and style.css define the Portuguese interface, touch layout and menu.
 - engine.js generates a deterministic crossword from the decimal level string and dictionary data. Level 1 uses AMOR, RAMO, MAR and ARO. The generator accepts large levels via BigInt. The wheel grows from four to nine letters. The word target reaches 13 beyond level 300. Difficulty eventually plateaus and puzzles can repeat.
@@ -30,7 +30,7 @@ Edit the game files at the repository root directly. They are the hand-written s
 
 A save holds the level, rack, opened coordinates and sound preference. It does not contain the full grid. Changing the generator, word order or group order can invalidate existing puzzles. Before changing these, version the puzzle data and plan migration or retain the old generator for started levels. Preserve accents and cedillas. Keep saves independent of the service worker cache name.
 
-The current private address is https://mare-de-letras-pt-84.lustrouspark17.chatgpt.site/ . An installation at a different origin cannot automatically access existing iPhone saves. Before moving hosts, consider adding export and import on the original site. This archive contains no personal game saves, credentials or Git history.
+The game is served by GitHub Pages from the repository root at https://ferreirahf.github.io/mare-de-letras/ , so every push to main is a release. An earlier private site may still hold saves. An installation at a different origin cannot automatically access existing iPhone saves. Before moving hosts, consider adding export and import on the original site. This archive contains no personal game saves, credentials or Git history.
 
 ## Rebuild the dictionary only when needed
 
@@ -47,4 +47,4 @@ The ready-to-use JSON files are included. From the repository root, run `python3
 3. On a real iPhone, add the HTTPS page to the Home Screen, launch online and check the menu for the version, offline readiness and storage status. Solve a word, use a hint, shuffle, then relaunch in airplane mode. Confirm the level, letters and rack survive. Finish a puzzle and check confetti and advancement.
 4. Reconnect and verify an update from the previous release on the same origin. Check launch, resume and return to connectivity. Make sure a swipe remains uninterrupted and saved progress survives. Physical iPhone testing is still outstanding.
 
-SHA256SUMS covers the v1.1.0 files as laid out after the move to the root. Run `sha256sum -c SHA256SUMS` from the repository root before editing to verify them. The original handover checksums are in the first commit.
+SHA256SUMS covers the v1.1.1 files. Regenerate it with each release. Run `sha256sum -c SHA256SUMS` from the repository root before editing to verify them. The original handover checksums are in the first commit.

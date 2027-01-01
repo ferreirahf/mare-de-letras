@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id)
 const board=$('board'),wheel=$('wheel'),panel=$('panel'),shown=$('word')
 let words,groups,p,level,opened,rack,points=[],path=[],pointer=null,finish,timer,busy=false,ctx
-const VERSION='1.1.0'
+const VERSION='1.1.1'
 $('version').textContent='Versão '+VERSION
 let state={},rev=0,worker,confirmed=0,mirror=false,persistent=false
 const keyName='mare.snapshot'
